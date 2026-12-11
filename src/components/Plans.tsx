@@ -27,7 +27,7 @@ export function Plans() {
       <p className="section-intro">Získejte přístup ke znalostem, nástrojům a podpoře, která vás posune vpřed.</p>
       <div className="plan-grid grid gap-5 md:grid-cols-3">
         {plans.map(plan => (
-          <article className={`surface plan-card${plan.featured ? ' plan-featured' : ''}`} key={plan.id}>
+          <article className={`surface plan-card${plan.featured ? ' plan-featured' : ''}`} key={plan.id} data-reveal="">
             {plan.featured && <span className="plan-badge">Doporučujeme</span>}
             <div className="plan-heading">
               <plan.icon aria-hidden="true" />

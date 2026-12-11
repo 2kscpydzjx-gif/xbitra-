@@ -3,7 +3,7 @@ import { ArrowRight, Check, CircleCheck, Quote, Star, UserRound } from 'lucide-r
 import { benefits, reviewSamples, steps, topics } from '../content'
 
 export function SectionHeading({ children, id }: { children: ReactNode; id?: string }) {
-  return <h2 className="section-heading" id={id}>{children}</h2>
+  return <h2 className="section-heading" id={id} data-reveal="">{children}</h2>
 }
 
 export function CheckList({ items }: { items: string[] }) {
@@ -21,7 +21,7 @@ export function Learning() {
         <SectionHeading id="kurzy-title">Co získáte v kurzu</SectionHeading>
         <div className="topic-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {topics.map(({ icon: Icon, title, detail }) => (
-            <article className="surface topic-card" key={title}>
+            <article className="surface topic-card" key={title} data-reveal="">
               <Icon className="topic-icon" aria-hidden="true" />
               <h3>{title}</h3>
               <p>{detail}</p>
@@ -33,7 +33,7 @@ export function Learning() {
         <SectionHeading id="vyuka-title">Jak probíhá výuka</SectionHeading>
         <ol className="step-grid grid gap-5 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, detail }, index) => (
-            <li className="step" key={title}>
+            <li className="step" key={title} data-reveal="">
               <Icon className="step-icon" aria-hidden="true" />
               <div>
                 <h3>{index + 1}. {title}</h3>
@@ -50,7 +50,7 @@ export function Learning() {
 
 export function Mentor() {
   return (
-    <section className="section surface mentor" id="mentor" aria-labelledby="mentor-title">
+    <section className="section surface mentor" id="mentor" aria-labelledby="mentor-title" data-reveal="">
       <div className="mentor-photo">
         <img
           src="./media/mentor-illustration-960.webp"
@@ -81,9 +81,9 @@ export function About() {
     <section className="section about" id="o-nas" aria-labelledby="o-nas-title">
       <div className="about-copy">
         <SectionHeading id="o-nas-title">Proč právě Xbitra</SectionHeading>
-        <CheckList items={benefits} />
+        <div data-reveal=""><CheckList items={benefits} /></div>
       </div>
-      <div className="market-art">
+      <div className="market-art" data-reveal="">
         <picture>
           <source
             media="(max-width: 899px)"
@@ -114,7 +114,7 @@ export function References() {
       <SectionHeading id="reference-title">Co říkají naši studenti</SectionHeading>
       <div className="grid gap-5 md:grid-cols-3">
         {reviewSamples.map(({ name, quote }) => (
-          <figure className="surface reference-card" key={name}>
+          <figure className="surface reference-card" key={name} data-reveal="">
             <Quote className="reference-quote" aria-hidden="true" />
             <blockquote><p>„{quote}“</p></blockquote>
             <figcaption>

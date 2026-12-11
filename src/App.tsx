@@ -5,6 +5,7 @@ import { faqs, highlights, navigation, Students } from './content'
 import { About, Learning, Mentor, References, SectionHeading } from './components/Learning'
 import { Plans } from './components/Plans'
 import { Brand, SiteHeader } from './components/SiteHeader'
+import { useScrollReveal } from './useScrollReveal'
 
 function Hero() {
   return (
@@ -49,7 +50,7 @@ function Hero() {
 
 function Highlights() {
   return (
-    <ul className="surface highlights highlights-grid grid grid-cols-2 lg:grid-cols-4" aria-label="Přednosti výuky" aria-describedby="preview-note">
+    <ul className="surface highlights highlights-grid grid grid-cols-2 lg:grid-cols-4" aria-label="Přednosti výuky" aria-describedby="preview-note" data-reveal="">
       {highlights.map(({ icon: Icon, title, detail }) => (
         <li key={title}>
           <Icon aria-hidden="true" />
@@ -68,7 +69,7 @@ function Faq() {
       </div>
       <div className="faq-list">
         {faqs.map(({ question, answer }) => (
-          <details className="surface faq-item" key={question} name="faq">
+          <details className="surface faq-item" key={question} name="faq" data-reveal="">
             <summary>{question}<ChevronDown aria-hidden="true" /></summary>
             <p>{answer}</p>
           </details>
@@ -81,7 +82,7 @@ function Faq() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-grid grid grid-cols-2 gap-7 md:grid-cols-[1.35fr_1fr_1fr_1fr]">
+      <div className="shell footer-grid grid grid-cols-2 gap-7 md:grid-cols-[1.35fr_1fr_1fr_1fr]" data-reveal="">
         <div>
           <Brand />
           <p>Online škola tradingu</p>
@@ -112,8 +113,10 @@ function Footer() {
 }
 
 export function App() {
+  const page = useScrollReveal()
+
   return (
-    <div id="uvod">
+    <div id="uvod" ref={page}>
       <a className="skip-link" href="#obsah">Přeskočit na obsah</a>
       <SiteHeader />
       <main id="obsah">
@@ -126,7 +129,7 @@ export function App() {
           <References />
           <Plans />
           <Faq />
-          <section className="surface final-cta" aria-labelledby="cta-title">
+          <section className="surface final-cta" aria-labelledby="cta-title" data-reveal="">
             <div>
               <h2 id="cta-title">Začněte svou trading cestu <span>ještě dnes</span></h2>
               <p>Získejte přístup ke studijním materiálům, praktickým strategiím a podpoře mentora.</p>
