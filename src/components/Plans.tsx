@@ -22,9 +22,9 @@ export function Plans() {
   const signupUrl = enrollmentUrl()
 
   return (
-    <section className="section" id="plany" aria-labelledby="plany-title">
+    <section className="section" id="plany" aria-labelledby="plany-title" aria-describedby="preview-note">
       <SectionHeading id="plany-title">Vyberte si svůj plán</SectionHeading>
-      <p className="section-intro">Porovnejte obsah jednotlivých plánů. Ceny a podmínky jsou předběžné.</p>
+      <p className="section-intro">Získejte přístup ke znalostem, nástrojům a podpoře, která vás posune vpřed.</p>
       <div className="plan-grid grid gap-5 md:grid-cols-3">
         {plans.map(plan => (
           <article className={`surface plan-card${plan.featured ? ' plan-featured' : ''}`} key={plan.id}>
@@ -48,7 +48,7 @@ export function Plans() {
                   dialog.current?.showModal()
                 }}
               >
-                Vybrat plán {plan.title} <ArrowRight aria-hidden="true" />
+                Získat plán {plan.title} <ArrowRight aria-hidden="true" />
               </button>
             </div>
           </article>

@@ -199,8 +199,7 @@ svg { flex-shrink: 0; }
 .highlights svg { width: 2.1rem; height: 2.1rem; color: var(--green); }
 .highlights strong { display: block; font-size: 1rem; font-weight: 850; line-height: 1.2; }
 .highlights li p { margin-top: .19rem; color: #c2cdd3; font-size: .76rem; }
-.sample-note { color: var(--muted); font-size: .76rem; }
-.highlights .sample-note { margin: .35rem .8rem 0; text-align: right; }
+.highlights + .section { margin-top: 2rem; }
 
 .section { margin: 1.95rem clamp(0px, 1.3vw, 22px) 0; }
 .section-heading, .mentor h2, .final-cta h2, .signup-dialog h2 {
@@ -246,21 +245,13 @@ svg { flex-shrink: 0; }
   content: "";
   background: linear-gradient(transparent, #071014b8);
 }
-.mentor-photo figcaption {
-  position: absolute;
-  z-index: 1;
-  bottom: .65rem;
-  left: 1rem;
-  color: #e1e9ed;
-  font-size: .72rem;
-}
 .mentor-copy { align-self: center; padding: 1.45rem 1.7rem 1.4rem; }
 .mentor-copy > p { margin-top: .6rem; color: var(--muted); font-size: .88rem; }
 .mentor-list, .check-list { display: grid; gap: .32rem; }
 .mentor-list { margin-top: .7rem; }
 .mentor-list li, .check-list li { display: flex; align-items: flex-start; gap: .5rem; font-size: .85rem; }
 .mentor-list svg, .check-list svg { width: 1rem; height: 1rem; margin-top: .15rem; color: var(--green); }
-.mentor-copy .content-note { font-size: .74rem; color: #a5b5bf; }
+.mentor-list svg { fill: var(--green); stroke: #0e2117; }
 
 .about { display: grid; gap: .75rem; align-items: center; }
 .about .check-list { gap: .4rem; }
@@ -276,14 +267,6 @@ svg { flex-shrink: 0; }
   width: 100%;
   height: auto;
 }
-.market-art figcaption {
-  margin: .2rem .35rem 0 0;
-  color: #b6c6ce;
-  font-size: .72rem;
-  text-align: right;
-}
-
-#reference .sample-note { margin: -.4rem 0 .75rem; }
 .reference-card { display: flex; flex-direction: column; padding: .9rem 1.2rem 1.1rem; }
 .reference-quote { width: 1.3rem; height: 1.3rem; color: var(--green); fill: currentColor; transform: rotate(180deg); }
 .reference-card blockquote { margin: .3rem 0 .85rem; }
@@ -397,12 +380,20 @@ svg { flex-shrink: 0; }
 .final-cta .button { flex-shrink: 0; }
 
 .site-footer { background: #0c151c; border-top: 1px solid #25343d; }
-.footer-grid { padding-block: 1.65rem 2rem; }
-.site-footer p, .site-footer nav a { color: var(--muted); font-size: .81rem; }
+.footer-grid { padding: 1.65rem clamp(0px, 2vw, 2rem) 1.45rem; }
+.site-footer p, .site-footer nav a, .site-footer nav span { color: var(--muted); font-size: .81rem; }
 .site-footer p { margin-top: .5rem; }
 .site-footer nav { display: grid; align-content: start; gap: .35rem; }
 .site-footer nav a { width: fit-content; }
 .site-footer h2 { font-size: .9rem; font-weight: 850; }
+.footer-socials { display: flex; gap: 1.15rem; margin-top: .75rem; color: var(--text); }
+.footer-socials svg { width: 1.25rem; height: 1.25rem; }
+.site-footer .preview-note {
+  margin: 0;
+  padding: .8rem clamp(0px, 2vw, 2rem) 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: .76rem;
+}
 
 @media (min-width: 768px) {
   .mentor-photo {
@@ -417,7 +408,7 @@ svg { flex-shrink: 0; }
   .about-copy, .market-art { grid-area: 1 / 1; }
   .about-copy { z-index: 1; max-width: 43%; }
   .market-art { width: 100%; }
-  .market-art picture { aspect-ratio: 3.8; }
+  .market-art picture { aspect-ratio: 3.65; }
   .market-art img { height: 100%; object-fit: cover; }
   .market-art picture::after {
     position: absolute;
@@ -429,10 +420,17 @@ svg { flex-shrink: 0; }
 
 @media (min-width: 1024px) {
   .brand { font-size: 1.85rem; }
+  .main-nav { position: absolute; left: 45%; transform: translateX(-50%); }
   .main-nav > a:not(.button) { font-size: .92rem; }
   .hero-inner { align-items: flex-start; }
+  .hero-image {
+    width: min(92%, 1536px);
+    margin-inline: auto 0;
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
+  }
   .hero-description { font-size: 1.08rem; }
   .hero-buttons .button { min-height: 48px; }
+  .hero-perks { gap: 1rem 2rem; }
   .hero-perks li { font-size: .83rem; }
   .highlights-grid { grid-template-columns: 25% 25% 21% 29%; }
   .highlights li { min-height: 74px; gap: 1.15rem; }
@@ -440,21 +438,23 @@ svg { flex-shrink: 0; }
   .highlights strong { font-size: 1.24rem; }
   .highlights li p { font-size: .86rem; }
   .section-heading, .mentor h2 { font-size: clamp(2rem, 2.7vw, 2.4rem); }
-  .topic-card { min-height: clamp(166px, 14vw, 200px); }
+  .topic-card { min-height: clamp(166px, 14.6vw, 210px); }
   .topic-icon, .step-icon { width: 2.5rem; height: 2.5rem; }
   .topic-card h3, .step h3, .plan-card h3 { font-size: 1.14rem; }
   .topic-card p, .step p, .plan-heading p, .reference-card p { font-size: .94rem; }
   .mentor-copy > p, .mentor-list li, .check-list li { font-size: .96rem; }
-  .plan-card { min-height: 315px; padding: 1.25rem 1.45rem; }
+  .reference-card { min-height: clamp(196px, 15.8vw, 227px); }
+  #plany .section-intro { margin: -1.3rem 0 1.55rem 5rem; }
+  .plan-card { min-height: clamp(305px, 24.3vw, 350px); padding: 1.25rem 1.45rem; }
   .plan-card .check-list li, .faq-item summary { font-size: .94rem; }
   .plan-price { font-size: 1.7rem; }
-  .final-cta { min-height: 148px; padding-inline: 2.5rem; }
+  .final-cta { min-height: 158px; padding-inline: 2.5rem; }
   .final-cta h2 { font-size: 2.2rem; }
   .final-cta p { font-size: .96rem; }
 }
 
 @media (min-width: 1537px) {
-  .hero-image { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent); }
+  .hero-image { margin-inline: auto; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent); }
 }
 
 @media (max-width: 1023px) {

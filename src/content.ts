@@ -11,7 +11,7 @@ export const navigation = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-const Students = createLucideIcon('Students', [
+export const Students = createLucideIcon('Students', [
   ['circle', { cx: '12', cy: '7', r: '3', key: 'center-head' }],
   ['circle', { cx: '4.5', cy: '9', r: '2', key: 'left-head' }],
   ['circle', { cx: '19.5', cy: '9', r: '2', key: 'right-head' }],
@@ -42,24 +42,24 @@ export const reviewSamples = [
 
 export const topics = [
   { icon: ChartNoAxesCombined, title: 'Základy tradingu', detail: 'Pochopíte, jak fungují finanční trhy, burzy a jednotlivé obchodní nástroje.' },
-  { icon: ChartCandlestick, title: 'Technická analýza', detail: 'Naučíte se číst grafy, pracovat s indikátory a vyhodnocovat obchodní situace.' },
-  { icon: ShieldCheck, title: 'Řízení rizika', detail: 'Zjistíte, jak nastavit velikost pozice, omezovat ztráty a chránit svůj kapitál.' },
-  { icon: Brain, title: 'Psychologie obchodování', detail: 'Prozkoumáte, jak emoce ovlivňují rozhodování a jak si budovat obchodní disciplínu.' },
+  { icon: ChartCandlestick, title: 'Technická analýza', detail: 'Naučíte se číst grafy, pracovat s indikátory a nacházet obchodní příležitosti.' },
+  { icon: ShieldCheck, title: 'Risk management', detail: 'Naučíte se řídit riziko, chránit svůj kapitál a vyhodnocovat obchodní rozhodnutí.' },
+  { icon: Brain, title: 'Psychologie obchodování', detail: 'Vybudujete si správné myšlení a disciplínu a naučíte se zvládat emoce při obchodování.' },
 ]
 
 export const steps = [
   { icon: Laptop, title: 'Registrace', detail: 'Vyberete si studijní plán podle svých zkušeností a cílů.' },
-  { icon: Layers, title: 'Studium lekcí', detail: 'Projdete videolekce, studijní materiály a praktické příklady vlastním tempem.' },
+  { icon: Layers, title: 'Studium lekcí', detail: 'Projdete si přehledně zpracované videolekce, materiály a praktické příklady.' },
   { icon: ChartNoAxesCombined, title: 'Praxe a mentoring', detail: 'Vyzkoušíte si postupy na příkladech. Vybrané plány zahrnují i mentoring.' },
 ]
 
 export const benefits = [
-  'Srozumitelný vzdělávací program',
-  'Praktické příklady z finančních trhů',
-  'Důraz na řízení rizika a disciplínu',
-  'Prostor pro dotazy a sdílení zkušeností',
+  'Komplexní a srozumitelný vzdělávací program',
+  'Praktický přístup zaměřený na reálný trading',
+  'Podpora mentora',
+  'Komunita traderů',
   'Výuka vlastním tempem',
-  'Obsah pro začátečníky i pokročilé',
+  'Vhodné pro začátečníky i pokročilé',
 ]
 
 export const plans = [
@@ -67,7 +67,7 @@ export const plans = [
     id: 'start',
     icon: Rocket,
     title: 'Start',
-    description: 'Pro začátečníky, kteří se chtějí zorientovat ve světě tradingu.',
+    description: 'Ideální pro začátečníky, kteří chtějí poznat základy tradingu.',
     features: ['Přístup k základním lekcím', 'Základy tradingu a práce s platformou', 'Praktické příklady a cvičení'],
     price: '2 490 Kč',
     featured: false,
@@ -76,8 +76,8 @@ export const plans = [
     id: 'pokrocily',
     icon: Layers,
     title: 'Pokročilý',
-    description: 'Pro ty, kteří chtějí rozvíjet vlastní obchodní postup.',
-    features: ['Vše z plánu Start', 'Technická analýza a strategie', 'Řízení rizika a psychologie', 'Přístup do komunitní skupiny'],
+    description: 'Komplexní vzdělávání s větší podporou.',
+    features: ['Vše z plánu Start', 'Technická analýza a strategie', 'Risk management a psychologie', 'Přístup do komunitní skupiny'],
     price: '4 990 Kč',
     featured: true,
   },
@@ -85,7 +85,7 @@ export const plans = [
     id: 'mentoring',
     icon: Crown,
     title: 'Mentoring',
-    description: 'Pro účastníky, kteří mají zájem o individuální vedení.',
+    description: 'Podpora a individuální vedení pro vážné tradery.',
     features: ['Vše z plánu Pokročilý', 'Skupinová setkání s mentorem', 'Možnost individuální konzultace', 'Rozbor obchodních rozhodnutí'],
     price: '9 990 Kč',
     featured: false,
@@ -99,5 +99,5 @@ export const faqs = [
   { question: 'Jak dlouho mám přístup do kurzu?', answer: 'Délka přístupu bude uvedena u každého plánu po schválení podmínek.' },
   { question: 'Potřebuji k tradingu velký kapitál?', answer: 'Cvičení můžete absolvovat na demo účtu. Pokud později přejdete na reálný účet, počítejte s rizikem ztráty kapitálu.' },
   { question: 'Jak probíhá podpora a mentoring?', answer: 'Návrh plánu Mentoring zahrnuje skupinová setkání a možnost individuální konzultace. Termíny a rozsah zveřejníme před spuštěním registrace.' },
-  { question: 'Mohu svůj plán později změnit?', answer: 'Možnosti změny plánu upřesníme po schválení podmínek registrace.' },
+  { question: 'Mohu plán později změnit nebo upgradovat?', answer: 'Možnosti změny plánu upřesníme po schválení podmínek registrace.' },
 ]

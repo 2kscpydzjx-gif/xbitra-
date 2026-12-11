@@ -51,7 +51,7 @@ export function Learning() {
 export function Mentor() {
   return (
     <section className="section surface mentor" id="mentor" aria-labelledby="mentor-title">
-      <figure className="mentor-photo">
+      <div className="mentor-photo">
         <img
           src="./media/mentor-illustration-960.webp"
           srcSet="./media/mentor-illustration-640.webp 640w, ./media/mentor-illustration-960.webp 960w, ./media/mentor-illustration-1536.webp 1536w"
@@ -62,17 +62,15 @@ export function Mentor() {
           loading="lazy"
           decoding="async"
         />
-        <figcaption>Ilustrační fotografie</figcaption>
-      </figure>
+      </div>
       <div className="mentor-copy">
         <h2 id="mentor-title">Seznamte se s mentorem</h2>
-        <p>Mentoring propojuje teorii s praxí. Nad konkrétními příklady si projdete obchodní plán, řízení rizika i to, jak zpětně vyhodnotit vlastní rozhodnutí.</p>
+        <p>Mentoring propojuje teorii s praxí. Na konkrétních příkladech z finančních trhů si projdete různé obchodní situace, práci s obchodním plánem a řízení rizika. Prostor je i na otázky a zpětné vyhodnocení vlastních rozhodnutí.</p>
         <ul className="mentor-list">
           {['Rozbor konkrétních obchodních situací', 'Prostor pro otázky k probírané látce', 'Důraz na praxi a disciplínu'].map(item => (
             <li key={item}><CircleCheck aria-hidden="true" />{item}</li>
           ))}
         </ul>
-        <p className="content-note">Profil mentora doplníme po schválení.</p>
       </div>
     </section>
   )
@@ -85,7 +83,7 @@ export function About() {
         <SectionHeading id="o-nas-title">Proč právě Xbitra</SectionHeading>
         <CheckList items={benefits} />
       </div>
-      <figure className="market-art">
+      <div className="market-art">
         <picture>
           <source
             media="(max-width: 899px)"
@@ -105,17 +103,15 @@ export function About() {
             decoding="async"
           />
         </picture>
-        <figcaption>Ilustrační graf se vzorovými údaji</figcaption>
-      </figure>
+      </div>
     </section>
   )
 }
 
 export function References() {
   return (
-    <section className="section" id="reference" aria-labelledby="reference-title" aria-describedby="reference-note">
+    <section className="section" id="reference" aria-labelledby="reference-title" aria-describedby="preview-note">
       <SectionHeading id="reference-title">Co říkají naši studenti</SectionHeading>
-      <p className="sample-note" id="reference-note">Ukázkové reference z návrhu · čekají na ověření</p>
       <div className="grid gap-5 md:grid-cols-3">
         {reviewSamples.map(({ name, quote }) => (
           <figure className="surface reference-card" key={name}>
