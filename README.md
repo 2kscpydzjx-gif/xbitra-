@@ -26,3 +26,19 @@ Sestavení nejprve ověří typy a vygeneruje statický vstupní HTML dokument s
 - Hodnoty lze předat v prostředí hostingu, souboru `.env.local` nebo jako proměnné repozitáře pro GitHub Actions.
 
 Před spuštěním potvrďte ceny, podmínky, obsah plánů a profil mentora. Fotografie a grafy jsou ilustrační. Údaje pod úvodní sekcí a texty referencí jsou označené jako ukázky z návrhu. Před ostrým spuštěním je ověřte a doplňte schválené portréty.
+
+## Přihlášky do Telegramu
+
+Nasazení funkce použije na Vercelu kořen projektu `server` a poskytne cestu `/api/applications`. Přístup je povolen z `https://2kscpydzjx-gif.github.io`. Jinou doménu lze nastavit serverovou proměnnou `APPLICATION_ORIGIN`.
+
+Na Vercelu v prostředí Production nastavte `TELEGRAM_BOT_TOKEN` a `TELEGRAM_CHAT_ID` pro soukromý chat. Token uložte jako Secret. Po změně proměnných funkci znovu nasaďte.
+
+Pokud ID chatu ještě neznáte, odešlete `/start` v soukromém chatu s [@Xbitra_bot](https://t.me/Xbitra_bot). Ve své místní kopii repozitáře zadejte token do souboru `.env.local` a spusťte:
+
+```sh
+node --env-file=.env.local scripts/telegram-chat-id.mjs
+```
+
+Ve výstupu vyberte své soukromé konto. Volitelně můžete za příkaz přidat své osobní uživatelské jméno v Telegramu pro filtr výsledků.
+
+Po ověření doručení nastavte ve statickém buildu `VITE_APPLICATION_ENDPOINT` na veřejnou HTTPS adresu funkce a znovu publikujte `dist/`.
