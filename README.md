@@ -22,6 +22,7 @@ Sestavení nejprve ověří typy a vygeneruje statický vstupní HTML dokument s
 
 - `VITE_SITE_URL` je schválená veřejná URL pro kanonický odkaz a metadata.
 - `VITE_ENROLLMENT_URL` je schválená URL registrace. Bez ní otevře výběr plánu přehled a informaci o dostupnosti registrace.
-- Obě hodnoty lze předat v prostředí hostingu, souboru `.env.local` nebo jako proměnné repozitáře pro GitHub Actions.
+- `VITE_APPLICATION_ENDPOINT` je HTTPS adresa pro příjem přihlášky. Bez ní formulář ověřuje údaje v prohlížeči a žádné údaje neodesílá. S nastavenou adresou odesílá JSON přes `POST` s poli `lastName`, `firstName`, `age` (celé číslo), `phone` a `email`. Endpoint musí povolit CORS pro doménu webu, ověřit vstup na serveru a až po přijetí přihlášky vrátit HTTP stav 2xx.
+- Hodnoty lze předat v prostředí hostingu, souboru `.env.local` nebo jako proměnné repozitáře pro GitHub Actions.
 
 Před spuštěním potvrďte ceny, podmínky, obsah plánů a profil mentora. Fotografie a grafy jsou ilustrační. Údaje pod úvodní sekcí a texty referencí jsou označené jako ukázky z návrhu. Před ostrým spuštěním je ověřte a doplňte schválené portréty.

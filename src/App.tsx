@@ -1,13 +1,15 @@
 import {
-  ArrowRight, ChartNoAxesCombined, ChevronDown, GraduationCap, Instagram, Layers, Linkedin, Youtube,
+  ChartNoAxesCombined, ChevronDown, GraduationCap, Instagram, Layers, Linkedin, Youtube,
 } from 'lucide-react'
+import { useRef } from 'react'
 import { faqs, highlights, navigation, Students } from './content'
+import { ApplicationButton, ApplicationDialog } from './components/ApplicationDialog'
 import { About, Learning, Mentor, References, SectionHeading } from './components/Learning'
 import { Plans } from './components/Plans'
 import { Brand, SiteHeader } from './components/SiteHeader'
 import { useScrollReveal } from './useScrollReveal'
 
-function Hero() {
+function Hero({ onApplicationOpen }: { onApplicationOpen: () => void }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero-image">
@@ -37,7 +39,7 @@ function Hero() {
           </h1>
           <p className="hero-description">Online škola tradingu Xbitra vám pomůže pochopit trhy, strategii i řízení rizika — krok za krokem, prakticky a srozumitelně.</p>
           <div className="hero-buttons flex flex-wrap items-center gap-4">
-            <a className="button button-primary" href="#plany">Získat přístup <ArrowRight aria-hidden="true" /></a>
+            <ApplicationButton onOpen={onApplicationOpen} />
             <a className="button button-outline" href="#kurzy">Zjistit více</a>
           </div>
           <ul className="hero-perks flex flex-wrap gap-x-6 gap-y-3">
@@ -117,13 +119,15 @@ function Footer() {
 
 export function App() {
   const page = useScrollReveal()
+  const application = useRef<HTMLDialogElement>(null)
+  const openApplication = () => application.current?.showModal()
 
   return (
     <div id="uvod" ref={page}>
       <a className="skip-link" href="#obsah">Přeskočit na obsah</a>
       <SiteHeader />
       <main id="obsah">
-        <Hero />
+        <Hero onApplicationOpen={openApplication} />
         <div className="shell content">
           <Highlights />
           <Learning />
@@ -137,11 +141,12 @@ export function App() {
               <h2 id="cta-title">Začněte svou trading cestu <span>ještě dnes</span></h2>
               <p>Získejte přístup ke studijním materiálům, praktickým strategiím a podpoře mentora.</p>
             </div>
-            <a className="button button-primary" href="#plany">Přihlásit se <ArrowRight aria-hidden="true" /></a>
+            <ApplicationButton onOpen={openApplication} />
           </section>
         </div>
       </main>
       <Footer />
+      <ApplicationDialog dialog={application} />
     </div>
   )
 }

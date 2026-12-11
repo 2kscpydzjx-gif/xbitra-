@@ -63,7 +63,7 @@ export function Plans() {
         }}
       >
         <div className="dialog-content">
-          <form method="dialog">
+          <form method="dialog" className="dialog-close-form">
             <button type="submit" className="dialog-close" aria-label="Zavřít"><X aria-hidden="true" /></button>
           </form>
           <h2 id="signup-title">Plán {selectedPlan?.title}</h2>

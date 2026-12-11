@@ -351,9 +351,51 @@ svg { flex-shrink: 0; }
 .dialog-content { position: relative; display: grid; gap: 1rem; padding: 1.6rem; }
 .dialog-content h2 { padding-right: 2.75rem; }
 .dialog-content > p { color: var(--muted); }
-.dialog-content form { position: absolute; top: .7rem; right: .7rem; }
+.dialog-content .dialog-close-form, .application-close { position: absolute; top: .7rem; right: .7rem; }
 .dialog-close { display: grid; width: 44px; height: 44px; place-items: center; border-radius: .4rem; }
 .dialog-close:hover { background: #fff1; }
+.application-dialog {
+  width: min(100% - 2rem, 540px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+}
+body:has(.application-dialog[open]) { overflow: hidden; }
+.application-form { display: grid; gap: 1rem; }
+.application-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; min-width: 0; }
+.application-field { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+.application-field-wide { grid-column: 1 / -1; }
+.application-field label { font-size: .86rem; font-weight: 750; }
+.application-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: .58rem .7rem;
+  border: 1px solid #40545b;
+  border-radius: .45rem;
+  background: #090f15;
+  color: var(--text);
+  font-size: 1rem;
+}
+.application-field input:focus-visible { outline-offset: 2px; }
+.application-field input[aria-invalid="true"] { border-color: #f39598; }
+.application-error { color: #ffb6b7; font-size: .8rem; }
+.application-status { color: var(--green); font-size: .86rem; }
+.application-status.application-error { color: #ffb6b7; }
+.application-form .button:disabled { opacity: .65; cursor: default; }
+
+@media (max-width: 519px) {
+  .application-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .application-dialog .dialog-content { padding: 1.2rem; }
+  .application-fields { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .application-dialog[open] { animation: application-in .28s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes application-in {
+    from { opacity: 0; translate: 0 14px; scale: .98; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+}
 
 .faq-heading { position: relative; isolation: isolate; }
 .faq-heading::after {
