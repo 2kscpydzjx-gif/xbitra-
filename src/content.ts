@@ -19,9 +19,9 @@ export const Students = createLucideIcon('Students', [
 ])
 
 export const highlights = [
-  { icon: Students, title: '1 200+', detail: 'studentů' },
-  { icon: Star, title: '4,9/5', detail: 'hodnocení' },
-  { icon: Layers, title: '50+', detail: 'lekcí' },
+  { icon: Students, count: { value: 1200, suffix: '+' }, detail: 'studentů' },
+  { icon: Star, count: { value: 4.9, suffix: '/5' }, detail: 'hodnocení' },
+  { icon: Layers, count: { value: 50, suffix: '+' }, detail: 'lekcí' },
   { icon: Headset, title: 'Živá podpora', detail: 'od týmu i mentora' },
 ]
 

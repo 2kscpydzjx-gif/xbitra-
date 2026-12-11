@@ -2,8 +2,9 @@ import {
   ChartNoAxesCombined, ChevronDown, GraduationCap, Instagram, Layers, Linkedin, Youtube,
 } from 'lucide-react'
 import { useRef } from 'react'
-import { faqs, highlights, navigation, Students } from './content'
+import { faqs, navigation, Students } from './content'
 import { ApplicationButton, ApplicationDialog } from './components/ApplicationDialog'
+import { Highlights } from './components/Highlights'
 import { About, Learning, Mentor, References, SectionHeading } from './components/Learning'
 import { Plans } from './components/Plans'
 import { Brand, SiteHeader } from './components/SiteHeader'
@@ -50,19 +51,6 @@ function Hero({ onApplicationOpen }: { onApplicationOpen: () => void }) {
         </div>
       </div>
     </section>
-  )
-}
-
-function Highlights() {
-  return (
-    <ul className="surface highlights highlights-grid grid grid-cols-2 lg:grid-cols-4" aria-label="Přednosti výuky" aria-describedby="preview-note" data-reveal="">
-      {highlights.map(({ icon: Icon, title, detail }) => (
-        <li key={title}>
-          <Icon aria-hidden="true" />
-          <div><strong>{title}</strong><p>{detail}</p></div>
-        </li>
-      ))}
-    </ul>
   )
 }
 
