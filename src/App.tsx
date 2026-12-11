@@ -31,7 +31,10 @@ function Hero() {
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="hero-label">Online škola tradingu <ChartNoAxesCombined aria-hidden="true" /></p>
-          <h1 id="hero-title">Naučte se obchodovat <span>s jistotou</span></h1>
+          <h1 id="hero-title">
+            <span className="hero-title-line">Naučte se obchodovat</span>{' '}
+            <span className="hero-title-line hero-title-accent">s jistotou</span>
+          </h1>
           <p className="hero-description">Online škola tradingu Xbitra vám pomůže pochopit trhy, strategii i řízení rizika — krok za krokem, prakticky a srozumitelně.</p>
           <div className="hero-buttons flex flex-wrap items-center gap-4">
             <a className="button button-primary" href="#plany">Získat přístup <ArrowRight aria-hidden="true" /></a>
