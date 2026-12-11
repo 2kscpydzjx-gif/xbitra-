@@ -1,0 +1,28 @@
+name: Build landing page
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_ENROLLMENT_URL: ${{ vars.VITE_ENROLLMENT_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xbitra-site
+          path: dist/

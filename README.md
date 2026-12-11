@@ -1,1 +1,27 @@
-# xbitra-
+# Xbitra
+
+Česká vstupní stránka online školy tradingu postavená na Reactu, Vite, TypeScriptu a Tailwind CSS.
+
+## Vývoj
+
+Použijte Node.js 24 nebo 22.12+.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Sestavení a nasazení
+
+```sh
+npm run build
+npm run preview
+```
+
+Sestavení nejprve ověří typy a vygeneruje statický vstupní HTML dokument s obsahem stránky. GitHub Actions spouští stejný postup při každém pushi a pull requestu a ukládá adresář `dist/` jako artefakt `xbitra-site`. Pro automatické nasazení na zvoleném statickém hostingu nastavte příkaz `npm ci && npm run build` a výstupní adresář `dist`.
+
+- `VITE_SITE_URL` je schválená veřejná URL pro kanonický odkaz a metadata.
+- `VITE_ENROLLMENT_URL` je schválená URL registrace. Bez ní otevře výběr plánu přehled a informaci o dostupnosti registrace.
+- Obě hodnoty lze předat v prostředí hostingu, souboru `.env.local` nebo jako proměnné repozitáře pro GitHub Actions.
+
+Před spuštěním potvrďte ceny, podmínky, obsah plánů a profil mentora. Fotografie a grafy jsou ilustrační. Sekce referencí čeká na schválené zkušenosti studentů.
