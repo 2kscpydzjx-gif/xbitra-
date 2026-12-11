@@ -1,6 +1,6 @@
 import {
-  Brain, ChartCandlestick, ChartNoAxesCombined, Crown, GraduationCap,
-  Headset, Laptop, Layers, Rocket, ShieldCheck, UsersRound,
+  Brain, ChartCandlestick, ChartNoAxesCombined, createLucideIcon, Crown,
+  Headset, Laptop, Layers, Rocket, ShieldCheck, Star,
 } from 'lucide-react'
 
 export const navigation = [
@@ -11,11 +11,33 @@ export const navigation = [
   { href: '#faq', label: 'FAQ' },
 ]
 
+const Students = createLucideIcon('Students', [
+  ['circle', { cx: '12', cy: '7', r: '3', key: 'center-head' }],
+  ['circle', { cx: '4.5', cy: '9', r: '2', key: 'left-head' }],
+  ['circle', { cx: '19.5', cy: '9', r: '2', key: 'right-head' }],
+  ['path', { d: 'M7 20v-3a5 5 0 0 1 10 0v3ZM3.5 13.5A4 4 0 0 0 1 17v3h6m13.5-6.5A4 4 0 0 1 23 17v3h-6', key: 'bodies' }],
+])
+
 export const highlights = [
-  { icon: GraduationCap, title: 'Praktické lekce', detail: 'Od teorie k příkladům' },
-  { icon: UsersRound, title: 'Komunita', detail: 'Prostor pro společné učení' },
-  { icon: Layers, title: 'Studijní plány', detail: 'Pro různé úrovně zkušeností' },
-  { icon: Headset, title: 'Podpora', detail: 'Podle zvoleného plánu' },
+  { icon: Students, title: '1 200+', detail: 'studentů' },
+  { icon: Star, title: '4,9/5', detail: 'hodnocení' },
+  { icon: Layers, title: '50+', detail: 'lekcí' },
+  { icon: Headset, title: 'Živá podpora', detail: 'od týmu i mentora' },
+]
+
+export const reviewSamples = [
+  {
+    name: 'Martin K.',
+    quote: 'Skvělý a profesionálně zpracovaný kurz. Konečně jsem pochopil, jak trhy fungují, a mám jasnou strategii. Určitě doporučuji každému, kdo to s tradingem myslí vážně.',
+  },
+  {
+    name: 'Tereza M.',
+    quote: 'Oceňuji hlavně praktický přístup a podporu mentora. Lekce jsou srozumitelné, přehledné a plné reálných příkladů. Díky Xbitře jsem se posunula z úplného začátečníka na jistějšího tradera.',
+  },
+  {
+    name: 'Petr S.',
+    quote: 'Výborná komunita, rychlé odpovědi na dotazy a spousta užitečných materiálů. Kurz mi dal nejen znalosti, ale i potřebnou disciplínu a jistotu v obchodování.',
+  },
 ]
 
 export const topics = [

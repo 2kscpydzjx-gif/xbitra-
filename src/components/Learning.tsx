@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, Check, CircleCheck, Quote } from 'lucide-react'
-import { benefits, steps, topics } from '../content'
+import { ArrowRight, Check, CircleCheck, Quote, Star, UserRound } from 'lucide-react'
+import { benefits, reviewSamples, steps, topics } from '../content'
 
 export function SectionHeading({ children, id }: { children: ReactNode; id?: string }) {
   return <h2 className="section-heading" id={id}>{children}</h2>
@@ -87,12 +87,12 @@ export function About() {
         <img
           src="./media/market-panel.webp"
           alt=""
-          width="1040"
-          height="550"
+          width="1280"
+          height="568"
           loading="lazy"
           decoding="async"
         />
-        <figcaption>Ilustrační graf</figcaption>
+        <figcaption>Ilustrační graf se vzorovými údaji</figcaption>
       </figure>
     </section>
   )
@@ -100,11 +100,23 @@ export function About() {
 
 export function References() {
   return (
-    <section className="section" id="reference" aria-labelledby="reference-title">
+    <section className="section" id="reference" aria-labelledby="reference-title" aria-describedby="reference-note">
       <SectionHeading id="reference-title">Co říkají naši studenti</SectionHeading>
-      <div className="surface reference-card flex items-center gap-4">
-        <Quote aria-hidden="true" />
-        <p>Reference studentů zveřejníme po získání jejich souhlasu.</p>
+      <p className="sample-note" id="reference-note">Ukázkové reference z návrhu · čekají na ověření</p>
+      <div className="grid gap-5 md:grid-cols-3">
+        {reviewSamples.map(({ name, quote }) => (
+          <figure className="surface reference-card" key={name}>
+            <Quote className="reference-quote" aria-hidden="true" />
+            <blockquote><p>„{quote}“</p></blockquote>
+            <figcaption>
+              <span className="reference-avatar" aria-hidden="true"><UserRound /></span>
+              <span className="reference-name">{name}</span>
+              <span className="reference-rating" role="img" aria-label="Ukázkové hodnocení 5 z 5">
+                {[1, 2, 3, 4, 5].map(star => <Star key={star} aria-hidden="true" />)}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )

@@ -33,14 +33,17 @@ function Hero() {
 
 function Highlights() {
   return (
-    <ul className="surface highlights grid grid-cols-2 lg:grid-cols-4" aria-label="Přednosti výuky">
-      {highlights.map(({ icon: Icon, title, detail }) => (
-        <li key={title}>
-          <Icon aria-hidden="true" />
-          <div><strong>{title}</strong><p>{detail}</p></div>
-        </li>
-      ))}
-    </ul>
+    <div className="highlights">
+      <ul className="surface highlights-grid grid grid-cols-2 lg:grid-cols-4" aria-label="Přednosti výuky" aria-describedby="highlights-note">
+        {highlights.map(({ icon: Icon, title, detail }) => (
+          <li key={title}>
+            <Icon aria-hidden="true" />
+            <div><strong>{title}</strong><p>{detail}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p className="sample-note" id="highlights-note">Ukázkové údaje z návrhu · čekají na ověření</p>
+    </div>
   )
 }
 

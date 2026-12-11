@@ -24,4 +24,4 @@ Sestavení nejprve ověří typy a vygeneruje statický vstupní HTML dokument s
 - `VITE_ENROLLMENT_URL` je schválená URL registrace. Bez ní otevře výběr plánu přehled a informaci o dostupnosti registrace.
 - Obě hodnoty lze předat v prostředí hostingu, souboru `.env.local` nebo jako proměnné repozitáře pro GitHub Actions.
 
-Před spuštěním potvrďte ceny, podmínky, obsah plánů a profil mentora. Fotografie a grafy jsou ilustrační. Sekce referencí čeká na schválené zkušenosti studentů.
+Před spuštěním potvrďte ceny, podmínky, obsah plánů a profil mentora. Fotografie a grafy jsou ilustrační. Údaje pod úvodní sekcí a texty referencí jsou označené jako ukázky z návrhu. Před ostrým spuštěním je ověřte a doplňte schválené portréty.
