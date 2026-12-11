@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowRight, Check, CircleCheck, Quote } from 'lucide-react'
 import { benefits, steps, topics } from '../content'
-import { MarketChart } from './MarketChart'
 
 export function SectionHeading({ children, id }: { children: ReactNode; id?: string }) {
   return <h2 className="section-heading" id={id}>{children}</h2>
@@ -56,8 +55,8 @@ export function Mentor() {
         <img
           src={`${import.meta.env.BASE_URL}media/mentor-illustration.webp`}
           alt="Ilustrační portrét u obchodních monitorů"
-          width="850"
-          height="567"
+          width="960"
+          height="640"
           loading="lazy"
           decoding="async"
         />
@@ -84,18 +83,17 @@ export function About() {
         <SectionHeading id="o-nas-title">Proč právě Xbitra</SectionHeading>
         <CheckList items={benefits} />
       </div>
-      <div className="market-art">
-        <div className="market-screen" aria-hidden="true">
-          <MarketChart />
-          <div className="market-sidebar">
-            <strong>Přehled trhů</strong>
-            <span><i className="coin bitcoin">₿</i> Bitcoin</span>
-            <span><i className="coin ether">Ξ</i> Ethereum</span>
-            <span><i className="coin index">↗</i> Indexy</span>
-          </div>
-        </div>
-        <span className="market-label">Ilustrační graf</span>
-      </div>
+      <figure className="market-art">
+        <img
+          src={`${import.meta.env.BASE_URL}media/market-panel.webp`}
+          alt=""
+          width="1040"
+          height="550"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Ilustrační graf</figcaption>
+      </figure>
     </section>
   )
 }

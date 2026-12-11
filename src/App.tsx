@@ -1,7 +1,6 @@
 import { ArrowRight, ChartNoAxesCombined, ChevronDown, GraduationCap, Layers, UsersRound } from 'lucide-react'
 import { faqs, highlights, navigation } from './content'
 import { About, Learning, Mentor, References, SectionHeading } from './components/Learning'
-import { MarketChart } from './components/MarketChart'
 import { Plans } from './components/Plans'
 import { Brand, SiteHeader } from './components/SiteHeader'
 
@@ -12,7 +11,7 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero-image">
         <source media="(max-width: 767px)" srcSet={`${media}trading-desk-mobile.webp`} />
-        <img src={`${media}trading-desk.webp`} alt="" width="1600" height="533" fetchPriority="high" />
+        <img src={`${media}trading-desk.webp`} alt="" width="1536" height="700" fetchPriority="high" />
       </picture>
       <div className="shell hero-inner">
         <div className="hero-copy">
@@ -52,7 +51,6 @@ function Faq() {
     <section className="section faq grid gap-5 md:grid-cols-[1fr_2fr]" id="faq" aria-labelledby="faq-title">
       <div className="faq-heading">
         <SectionHeading id="faq-title">Často kladené otázky</SectionHeading>
-        <MarketChart className="faq-chart" />
       </div>
       <div className="faq-list">
         {faqs.map(({ question, answer }) => (
@@ -104,12 +102,11 @@ export function App() {
           <Plans />
           <Faq />
           <section className="surface final-cta" aria-labelledby="cta-title">
-            <MarketChart className="cta-chart" />
             <div>
               <h2 id="cta-title">Začněte s tradingem <span>ještě dnes</span></h2>
               <p>Vyberte si plán a seznamte se s tématy, která vás v kurzu čekají.</p>
             </div>
-            <a className="button button-primary" href="#plany">Prohlédnout plány <ArrowRight aria-hidden="true" /></a>
+            <a className="button button-primary" href="#plany">Vybrat plán <ArrowRight aria-hidden="true" /></a>
           </section>
         </div>
       </main>
