@@ -5,13 +5,11 @@ import { Plans } from './components/Plans'
 import { Brand, SiteHeader } from './components/SiteHeader'
 
 function Hero() {
-  const media = `${import.meta.env.BASE_URL}media/`
-
   return (
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero-image">
-        <source media="(max-width: 767px)" srcSet={`${media}trading-desk-mobile.webp`} />
-        <img src={`${media}trading-desk.webp`} alt="" width="1536" height="700" fetchPriority="high" />
+        <source media="(max-width: 767px)" srcSet="./media/trading-desk-mobile.webp" />
+        <img src="./media/trading-desk.webp" alt="" width="1536" height="700" fetchPriority="high" />
       </picture>
       <div className="shell hero-inner">
         <div className="hero-copy">

@@ -53,7 +53,7 @@ export function Mentor() {
     <section className="section surface mentor" id="mentor" aria-labelledby="mentor-title">
       <figure className="mentor-photo">
         <img
-          src={`${import.meta.env.BASE_URL}media/mentor-illustration.webp`}
+          src="./media/mentor-illustration.webp"
           alt="Ilustrační portrét u obchodních monitorů"
           width="960"
           height="640"
@@ -85,7 +85,7 @@ export function About() {
       </div>
       <figure className="market-art">
         <img
-          src={`${import.meta.env.BASE_URL}media/market-panel.webp`}
+          src="./media/market-panel.webp"
           alt=""
           width="1040"
           height="550"
