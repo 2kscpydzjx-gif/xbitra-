@@ -53,10 +53,12 @@ export function Mentor() {
     <section className="section surface mentor" id="mentor" aria-labelledby="mentor-title">
       <figure className="mentor-photo">
         <img
-          src="./media/mentor-illustration.webp"
+          src="./media/mentor-illustration-960.webp"
+          srcSet="./media/mentor-illustration-640.webp 640w, ./media/mentor-illustration-960.webp 960w, ./media/mentor-illustration-1536.webp 1536w"
+          sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1440px) 40vw, 580px"
           alt="Ilustrační portrét u obchodních monitorů"
-          width="960"
-          height="640"
+          width="1536"
+          height="1024"
           loading="lazy"
           decoding="async"
         />
@@ -78,20 +80,31 @@ export function Mentor() {
 
 export function About() {
   return (
-    <section className="section about grid items-center gap-6 md:grid-cols-2" id="o-nas" aria-labelledby="o-nas-title">
-      <div>
+    <section className="section about" id="o-nas" aria-labelledby="o-nas-title">
+      <div className="about-copy">
         <SectionHeading id="o-nas-title">Proč právě Xbitra</SectionHeading>
         <CheckList items={benefits} />
       </div>
       <figure className="market-art">
-        <img
-          src="./media/market-panel.webp"
-          alt=""
-          width="1280"
-          height="568"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source
+            media="(max-width: 899px)"
+            srcSet="./media/market-panel-mobile-850.webp 850w, ./media/market-panel-mobile-1380.webp 1380w"
+            sizes="(max-width: 652px) calc(100vw - 2rem), 620px"
+            width="1380"
+            height="624"
+          />
+          <img
+            src="./media/market-panel-2172.webp"
+            srcSet="./media/market-panel-1200.webp 1200w, ./media/market-panel-2172.webp 2172w"
+            sizes="(max-width: 1442px) 91.5vw, 1320px"
+            alt=""
+            width="2172"
+            height="624"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <figcaption>Ilustrační graf se vzorovými údaji</figcaption>
       </figure>
     </section>

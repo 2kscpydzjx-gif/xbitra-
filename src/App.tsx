@@ -8,8 +8,22 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero-image">
-        <source media="(max-width: 767px)" srcSet="./media/trading-desk-mobile.webp" />
-        <img src="./media/trading-desk.webp" alt="" width="1536" height="700" fetchPriority="high" />
+        <source
+          media="(max-width: 767px)"
+          srcSet="./media/trading-desk-mobile-600.webp 600w, ./media/trading-desk-mobile-1010.webp 1010w"
+          sizes="100vw"
+          width="1010"
+          height="680"
+        />
+        <img
+          src="./media/trading-desk-1536.webp"
+          srcSet="./media/trading-desk-1000.webp 1000w, ./media/trading-desk-1536.webp 1536w"
+          sizes="(max-width: 1536px) 100vw, 1536px"
+          alt=""
+          width="1536"
+          height="700"
+          fetchPriority="high"
+        />
       </picture>
       <div className="shell hero-inner">
         <div className="hero-copy">
